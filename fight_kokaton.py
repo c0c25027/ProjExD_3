@@ -152,9 +152,15 @@ class Bomb:
 
 
 class Score:
-
+    """
+    撃ち落とした爆弾の数（スコア）を表示するクラスです。
+    """
     def __init__(self):
-
+        """
+        目的：フォント、文字色、初期スコア、表示位置を設定します。
+        引数：なし
+        戻り値：なし
+        """
         self.fonto = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
         self.value = 0
@@ -163,7 +169,11 @@ class Score:
         self.rct.center = (100, HEIGHT-50)
 
     def update(self, screen: pg.Surface):
-
+        """
+        目的：現在のスコアから文字の画像を作り直して描画します。
+        引数 screen：画面Surface
+        戻り値：なし
+        """
         self.img = self.fonto.render(f"Score: {self.value}", 0, self.color)
         screen.blit(self.img, self.rct)
 
