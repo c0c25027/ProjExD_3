@@ -36,7 +36,8 @@ class Bird:
         pg.K_LEFT: (-5, 0),
         pg.K_RIGHT: (+5, 0),
     }
-    img0 = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
+    
+    img0 = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)#反転させて左向きにしたこうかとん。
     img = pg.transform.flip(img0, True, False)  # デフォルトのこうかとん（右向き）
     imgs = {  # 0度から反時計回りに定義
         (+5, 0): img,  # 右
@@ -101,8 +102,7 @@ class Beam:
         self.vx, self.vy = bird.dire
         # 画面のy軸は下向きのため、符号を反転して角度を求めます
         angle = math.degrees(math.atan2(-self.vy, self.vx))
-        self.img = pg.transform.rotozoom(pg.image.load("fig/beam.png"),
-                                         angle, 1.0)
+        self.img = pg.transform.rotozoom(pg.image.load("fig/beam.png"),angle, 1.0)
         self.rct = self.img.get_rect()
         self.rct.centerx = bird.rct.centerx + bird.rct.width * self.vx / 5
         self.rct.centery = bird.rct.centery + bird.rct.height * self.vy / 5
@@ -133,8 +133,7 @@ class Bomb:
         self.img.set_colorkey((0, 0, 0))
         self.rct = self.img.get_rect()
         # 壁にめり込んで動けなくならないよう、画面内に生成します
-        self.rct.center = (random.randint(rad, WIDTH-rad),
-                           random.randint(rad, HEIGHT-rad))
+        self.rct.center = (random.randint(rad, WIDTH-rad),random.randint(rad, HEIGHT-rad))
         self.vx, self.vy = +5, +5
 
     def update(self, screen: pg.Surface):
