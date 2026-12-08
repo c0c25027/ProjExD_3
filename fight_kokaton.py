@@ -1,3 +1,4 @@
+import math
 import os
 import random
 import sys
@@ -56,6 +57,7 @@ class Bird:
         self.img = __class__.imgs[(+5, 0)]
         self.rct: pg.Rect = self.img.get_rect()
         self.rct.center = xy
+        self.dire = (+5, 0)  # こうかとんの向き（初期値は右）
 
     def change_img(self, num: int, screen: pg.Surface):
         """
@@ -82,6 +84,7 @@ class Bird:
             self.rct.move_ip(-sum_mv[0], -sum_mv[1])
         if not (sum_mv[0] == 0 and sum_mv[1] == 0):
             self.img = __class__.imgs[tuple(sum_mv)]
+            self.dire = tuple(sum_mv)
         screen.blit(self.img, self.rct)
 
 
@@ -91,15 +94,18 @@ class Beam:
     """
     def __init__(self, bird: "Bird"):
         """
-        目的：ビーム画像Surfaceを生成し、こうかとんの右側に配置します。
+        目的：ビーム画像Surfaceを生成し、こうかとんの向きに合わせて配置します。
         引数 bird：ビームを放つこうかとん（Birdインスタンス）
         戻り値：なし
         """
-        self.img = pg.image.load("fig/beam.png")
+        self.vx, self.vy = bird.dire
+        # 画面のy軸は下向きのため、符号を反転して角度を求めます
+        angle = math.degrees(math.atan2(-self.vy, self.vx))
+        self.img = pg.transform.rotozoom(pg.image.load("fig/beam.png"),
+                                         angle, 1.0)
         self.rct = self.img.get_rect()
-        self.rct.centery = bird.rct.centery
-        self.rct.left = bird.rct.right
-        self.vx, self.vy = +5, 0
+        self.rct.centerx = bird.rct.centerx + bird.rct.width * self.vx / 5
+        self.rct.centery = bird.rct.centery + bird.rct.height * self.vy / 5
 
     def update(self, screen: pg.Surface):
         """
